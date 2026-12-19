@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>標語管理 · Office Motto</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:#172b46;font:16px/1.65 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:20px}header{background:#063f98;color:white;padding:24px;border-radius:18px}
+h1,h2,p{margin:0 0 10px}h1{letter-spacing:.05em;font-size:24px}h2{font-size:19px}
+section,article{padding:20px;margin:16px 0;background:white;border-radius:15px;border:1px solid #dae2ef}
+article{background:#f6f9fe;padding:12px}button,input,select,a{font:inherit;padding:8px 11px;margin:4px 2px;border:1px solid #b3c1d6;border-radius:8px;background:white;color:#063f98;max-width:100%}
+button,a{cursor:pointer;font-weight:600;display:inline-block;text-decoration:none}
+button:hover,button.active,.save{background:#063f98;color:white}.danger{color:#810d24}
+input:not([type=checkbox]){min-width:0;flex:1}label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+input[type=checkbox]{width:19px;height:19px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #dae2ef;text-align:left;padding:7px 3px}
+canvas{width:min(320px,100%);height:auto;border:1px solid #ccc;display:block;margin:12px auto}
+#notice{position:sticky;top:0;background:#fff4d5;color:#6a4100;padding:9px;z-index:2;overflow-wrap:anywhere}
+#notice:empty,[hidden]{display:none}small{color:#506585}nav{margin-top:16px}
+@media(max-width:520px){main{padding:10px}section{padding:12px}table{font-size:14px}button{padding:8px}}
+</style>
+<main>
+<header><h1>Office Motto　標語管理</h1><div id="status">本機管理介面</div></header>
+<div role="status" id="notice"></div>
+<section id="gate"><h2>登入裝置</h2>
+<form id="login"><label>管理密碼<input type="password" id="secret" autocomplete="current-password" required></label>
+<button class="save">登入</button></form><small>首次登入後請在「裝置與備份」修改管理密碼。HTTP 僅適用可信任的區域網路。</small></section>
+<div id="panel" hidden>
+<nav id="tabs"></nav>
+<section><h2>標語管理</h2>
+<p>依播放順序排列，最多 50 組。可先預覽再儲存。「顯示下一組標語」會切換裝置畫面，跳過停用的標語。</p>
+<div id="pages"></div><button id="add">＋ 新增標語</button><button id="next">顯示下一組標語</button></section>
+<section hidden><h2>輪播</h2><p id="running"></p><label><input id="enabled" type="checkbox">啟用輪播</label>
+<label>間隔秒數<input type="number" min="1" max="3600" id="seconds"></label><button id="slide" class="save">儲存輪播</button></section>
+<section hidden><h2>網路</h2><p id="net"></p>
+<label>模式<select id="mode"><option>AP</option><option>STA</option></select></label>
+<label>STA 名稱<input id="sta"></label><label>STA 密碼<input id="staKey" type="password" autocomplete="new-password"></label>
+<label>AP 名稱<input id="ap"></label>
+<p>AP 為開放熱點，連線免密碼。Web 管理仍需登入。STA 密碼留空保留原值。切換後請連上新網路，從 Help 5/5 查看新 IP。STA 連線失敗會在約 30 秒後改用 AP。</p>
+<button id="network" class="save">套用網路</button></section>
+<section hidden><h2>裝置與備份</h2>
+<label>裝置名稱<input id="device"></label><button id="rename">儲存名稱</button>
+<label>亮度<select id="brightness"><option>30</option><option>60</option><option>90</option><option>100</option></select> %</label>
+<label>方向<select id="rotation"><option>0</option><option>180</option></select> °</label>
+<button id="display">套用顯示</button>
+<article><a href="/api/config/export" download>下載 JSON</a><p>備份不含密碼。匯入上限 64 KiB，未指定密碼會沿用原值。</p>
+<input type="file" id="file" accept=".json"><button id="upload">驗證並匯入</button></article>
+<label>新管理密碼<input type="password" id="newKey" autocomplete="new-password"></label>
+<button id="password">修改密碼（12–63 bytes）</button>
+<hr><button id="logout">登出</button><button id="reboot">重新啟動</button><button class="danger" id="reset">恢復原廠</button></section>
+<section hidden><h2>按鍵使用說明</h2><strong id="mapping"></strong>
+<p>0° 按鍵在右，B1 GPIO14、B2 GPIO0。180° 按鍵在左，B1 GPIO0、B2 GPIO14，全部功能互換。</p>
+<table><tr><th>模式</th><th>鍵</th><th>單點</th><th>雙擊</th><th>長按 2 秒</th></tr>
+<tr><td>Normal</td><td>B1</td><td>上一組</td><td>開啟/停止輪播</td><td>進入 Help</td></tr>
+<tr><td>Normal</td><td>B2</td><td>下一組</td><td>旋轉 180°</td><td>調整亮度</td></tr>
+<tr><td>Help</td><td>B1</td><td>上一頁</td><td>無動作</td><td>無動作</td></tr>
+<tr><td>Help</td><td>B2</td><td>下一頁</td><td>無動作</td><td>離開 Help</td></tr></table>
+<p>雙擊須同鍵兩次放開相隔 ≤500 ms。單點需等待判斷。長按 2000 ms 觸發一次，放開不會再觸發單點。長按 B2 兩秒，亮度依序 30→60→90→30%。Web 另可選 100%。</p>
+<p>Help 暫停輪播，首尾停止，不會自動離開。第 5 頁右側顯示管理 IP。熱點模式掃 QR Code 連接 Wi-Fi，STA 模式掃碼開啟管理網址。B2 長按離開後回原頁，若該頁已刪除或停用，改回第一啟用頁，依最新輪播設定重新計時。</p></section>
+</div></main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), say=t=>$('notice').textContent=t
+let csrf='',cfg,timer
+function bind(el,fn){el.onclick=async()=>{say('');el.disabled=true;try{await fn()}catch(e){say(e.message)}finally{el.disabled=false}}}
+function button(parent,title,fn){const b=document.createElement('button');b.textContent=title;parent.append(b);bind(b,fn);return b}
+async function api(path,method='GET',data){
+ const headers={}
+ if(csrf)headers['X-CSRF']=csrf
+ if(data!==undefined)headers['Content-Type']='application/json'
+ const response=await fetch('/api/'+path,{method,headers,body:typeof data==='string'?data:JSON.stringify(data)})
+ if(!response.ok){
+  if(response.status===401){clearInterval(timer);csrf='';$('gate').hidden=false;$('panel').hidden=true}
+  throw Error(({400:'請檢查 JSON 格式',401:'請確認密碼或重新登入',403:'請重新登入',409:'裝置正在切換或操作衝突',413:'超出 64 KiB',422:'請檢查欄位、密碼長度、字型及啟用頁',429:'請稍後重試，登入過多請等 60 秒',507:'無法寫入儲存空間'})[response.status]||'操作失敗 '+response.status)
+ }
+ return path==='display/preview'?response.arrayBuffer():response.json()
+}
+const tabs=[...document.querySelectorAll('#panel section')]
+tabs.forEach((s,i)=>button($('tabs'),s.querySelector('h2').textContent,()=>tabs.forEach((t,j)=>{
+ t.hidden=i!==j;$('tabs').children[j].classList.toggle('active',i===j)
+})))
+$('tabs').firstChild.className='active'
+async function statusUpdate(){
+ const s=await api('status'),d=s.display,n=s.network,r=s.slideshow
+ $('status').textContent=s.version+' · '+s.mode+' · 標語 #'+d.currentPageId+' · '+d.brightness+'% · '+d.rotation+'° · '+n.activeMode+' '+n.IP
+ $('mapping').textContent=d.rotation?'目前 180° · B1 GPIO0 / B2 GPIO14':'目前 0° · B1 GPIO14 / B2 GPIO0'
+ $('running').textContent=(r.running?'播放中':r.enabled?'已啟用，暫停中':'停止')+' · 每 '+r.intervalSeconds+' 秒'
+ $('net').textContent='設定 '+n.configuredMode+' · 使用 '+n.activeMode+' '+n.IP+(n.activeMode==='STA'?' · '+n.RSSI+' dBm':'')
+}
+async function load(){
+ cfg=await api('config')
+ const n=cfg.network
+ for(const id of ['rotation','brightness'])$(id).value=cfg.display[id]
+ $('device').value=cfg.deviceName;$('enabled').checked=cfg.slideshow.enabled;$('seconds').value=cfg.slideshow.intervalSeconds
+ $('mode').value=n.mode
+ for(const k of ['sta','ap']){$(k).value=n[k].ssid;if(k==='sta')$('staKey').value=''}
+ $('pages').replaceChildren()
+ cfg.pages.forEach((p,i)=>editor(p,i))
+ $('add').hidden=cfg.pages.length>=50
+ $('add').disabled=false
+ await statusUpdate()
+}
+async function save(path,method,data){
+ const reply=await api(path,method,data)
+ if(reply.reconnecting){say('網路將切換。請查看 Help 5/5 並重新連線，AP 名稱為 '+$('ap').value);clearInterval(timer);return}
+ await load();say('已套用')
+}
+function editor(p,i){
+ const box=document.createElement('article'),fresh=i===cfg.pages.length
+ $('pages').append(box)
+ const title=document.createElement('strong');title.textContent='標語 #'+p.id;box.append(title)
+ function field(text,el){const label=document.createElement('label');label.append(el,text);box.append(label);return el}
+ function check(t,v){const x=document.createElement('input');x.type='checkbox';x.checked=v;return field(t,x)}
+ const enabled=check('啟用',p.enabled),small=check('首行小字',p.smallFirstLine)
+ const count=field('行',document.createElement('select'))
+ for(let j=1;j<=3;j++)count.add(new Option(j,j))
+ count.value=p.lineCount
+ const rows=Array.from({length:3},(_,j)=>{
+  const text=document.createElement('input'),color=document.createElement('select')
+  text.placeholder='第 '+(j+1)+' 行';text.value=p.lines[j]?.text||''
+  color.add(new Option('藍','#063F98'));color.add(new Option('紅','#810D24'))
+  color.value=p.lines[j]?.color||'#063F98'
+  field('',text).parentElement.append(color)
+  return {text,color}
+ })
+ count.onchange=()=>rows.forEach((r,k)=>r.text.parentElement.hidden=k>=+count.value)
+ count.onchange()
+ function read(){return {id:p.id,enabled:enabled.checked,lineCount:+count.value,smallFirstLine:small.checked,
+ lines:rows.slice(0,+count.value).map(r=>({text:r.text.value,color:r.color.value}))}}
+ const canvas=document.createElement('canvas');canvas.width=320;canvas.height=170;canvas.hidden=true
+ box.append(canvas)
+ button(box,'預覽',async()=>{
+  const data=new DataView(await api('display/preview','POST',read()))
+  const ctx=canvas.getContext('2d'),pic=ctx.createImageData(320,170)
+  for(let j=0;j<54400;j++){
+   const v=data.getUint16(2*j,true)
+   pic.data.set([(v>>11)*255/31,((v>>5)&63)*255/63,(v&31)*255/31,255],j*4)
+  }
+  ctx.putImageData(pic,0,0);canvas.hidden=false
+ })
+ button(box,'儲存',()=>save(fresh?'pages':'pages/'+p.id,fresh?'POST':'PUT',read())).className='save'
+ if(fresh){button(box,'取消',()=>{box.remove();$('add').disabled=false});return}
+ button(box,'顯示',()=>save('display/page/'+p.id,'POST'))
+ for(const j of [i-1,i+1])if(cfg.pages[j])button(box,j<i?'上移':'下移',()=>{
+  const ids=cfg.pages.map(x=>x.id)
+  ;[ids[i],ids[j]]=[ids[j],ids[i]]
+  return save('pages/order','PUT',ids)
+ })
+ button(box,'刪除',()=>confirm('刪除這頁？')&&save('pages/'+p.id,'DELETE')).className='danger'
+}
+$('add').onclick=()=>{
+ if(cfg.pages.length>=50)return
+ let id=1;while(cfg.pages.some(p=>p.id===id))id++
+ editor({id,enabled:true,smallFirstLine:false,lineCount:1,lines:[]},cfg.pages.length)
+ $('add').disabled=true
+}
+bind($('next'),async()=>{await api('display/next','POST');await statusUpdate()})
+bind($('slide'),()=>save('slideshow','PUT',{enabled:$('enabled').checked,intervalSeconds:+$('seconds').value}))
+bind($('network'),()=>{
+ const n={mode:$('mode').value}
+ for(const key of ['sta','ap']){
+  n[key]={ssid:$(key).value}
+  if(key==='sta' && $('staKey').value)n.sta.password=$('staKey').value
+ }
+ return save('network','PUT',n)
+})
+bind($('rename'),async()=>save('config','PUT',{...await api('config'),deviceName:$('device').value}))
+bind($('display'),async()=>save('config','PUT',{...await api('config'),display:{brightness:+$('brightness').value,rotation:+$('rotation').value}}))
+bind($('upload'),async()=>{
+ const f=$('file').files[0]
+ if(!f||f.size>65536)throw Error('請選擇 64 KiB 以內的 JSON')
+ if(confirm('以檔案取代目前設定？'))await save('config/import','POST',new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()))
+})
+bind($('password'),async()=>{csrf=(await api('password','PUT',{password:$('newKey').value})).csrf;$('newKey').value='';say('密碼已更新')})
+bind($('logout'),async()=>{await api('logout','POST');location.reload()})
+bind($('reboot'),async()=>{if(confirm('重新啟動裝置？')){await api('system/reboot','POST');clearInterval(timer);say('重啟後請重新整理')}})
+bind($('reset'),async()=>{
+ if(confirm('恢復原廠會取代目前設定與密碼。繼續？')&&confirm('確定重設並重新啟動？')){
+  await api('system/reset','POST',{confirm:'RESET'});clearInterval(timer);say('重啟後請使用預設管理密碼登入')
+ }
+})
+$('login').onsubmit=async e=>{
+ e.preventDefault()
+ try{
+  csrf=(await api('login','POST',{password:$('secret').value})).csrf
+  $('secret').value='';say('');await load()
+  $('gate').hidden=true;$('panel').hidden=false
+  clearInterval(timer);timer=setInterval(()=>statusUpdate().catch(e=>say(e.message)),4000)
+ }catch(e){say(e.message)}
+}
+</script></html>

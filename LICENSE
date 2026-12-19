@@ -1,0 +1,12 @@
+Project-authored code: no distribution license has been selected by the project owner.
+This notice does not grant a license for project-authored code.
+
+Third-party materials retain their original licenses:
+- FreeType 2.13.3: lib/FreeType/docs/LICENSE.TXT and FTL.TXT (FTL option).
+- Noto-derived Office Motto CJK font: data/fonts/OFL.txt (SIL OFL 1.1).
+- LILYGO reference files and adapted LCD initialization: docs/upstream/LICENSE (MIT).
+- TFT_eSPI 2.5.43 (downloaded by PlatformIO): upstream FreeBSD license.
+- Arduino-ESP32 and toolchain components: licenses distributed with those packages.
+
+This software is based in part on the work of the FreeType Team.
+https://www.freetype.org/

@@ -1,0 +1,84 @@
+STATE page=1 help=0 rotation=0 brightness=100 slide=0 saved=1
+boot measure_us=135930 raster_us=118042 lcd_us=30052 first_frame_ms=1194
+STATE page=1 help=0 rotation=0 brightness=100 slide=0 saved=1
+boot measure_us=135579 raster_us=118157 lcd_us=30050 first_frame_ms=1192
+STATE page=1 help=0 rotation=0 brightness=100 slide=0 saved=1
+boot measure_us=135579 raster_us=118157 lcd_us=30050 first_frame_ms=1192
+STATE page=1 help=0 rotation=0 brightness=100 slide=0 saved=1
+boot measure_us=135579 raster_us=118157 lcd_us=30050 first_frame_ms=1192
+FRAME 1 help=0 us=6
+STATE page=1 help=0 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135579 raster_us=118157 lcd_us=30050 first_frame_ms=1192
+FRAME 1 help=0 us=28
+STATE page=1 help=0 rotation=0 brightness=30 slide=1 saved=1
+boot measure_us=135579 raster_us=118157 lcd_us=30050 first_frame_ms=1192
+STATE page=1 help=0 rotation=0 brightness=30 slide=1 saved=1
+boot measure_us=135579 raster_us=118157 lcd_us=30050 first_frame_ms=1192
+FRAME 1 help=0 us=18
+STATE page=1 help=0 rotation=0 brightness=60 slide=1 saved=1
+boot measure_us=135579 raster_us=118157 lcd_us=30050 first_frame_ms=1192
+FRAME 1 help=0 us=20
+STATE page=1 help=0 rotation=0 brightness=90 slide=1 saved=1
+boot measure_us=135579 raster_us=118157 lcd_us=30050 first_frame_ms=1192
+FRAME 1 help=0 us=17
+STATE page=1 help=0 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135579 raster_us=118157 lcd_us=30050 first_frame_ms=1192
+STATE page=1 help=0 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+FRAME 2 help=0 us=324378
+STATE page=2 help=0 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+STATE page=2 help=0 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+FRAME 3 help=0 us=239347
+STATE page=3 help=0 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+FRAME 1 help=0 us=215676
+STATE page=1 help=0 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+STATE page=1 help=0 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+FRAME 2 help=0 us=283864
+STATE page=2 help=0 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+FRAME 2 help=1 us=283123
+STATE page=2 help=1 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+STATE page=2 help=1 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+STATE page=2 help=1 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+STATE page=2 help=1 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+STATE page=2 help=1 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+FRAME 2 help=2 us=237507
+STATE page=2 help=2 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+STATE page=2 help=2 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+FRAME 2 help=0 us=282263
+STATE page=2 help=0 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+FRAME 3 help=0 us=216859
+STATE page=3 help=0 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+STATE page=3 help=0 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+FRAME 1 help=0 us=266258
+STATE page=1 help=0 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+FRAME 2 help=0 us=320666
+STATE page=2 help=0 rotation=0 brightness=100 slide=1 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+FRAME 2 help=0 us=3
+STATE page=2 help=0 rotation=0 brightness=100 slide=0 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+STATE page=2 help=0 rotation=0 brightness=100 slide=0 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+boot measure_us=135820 raster_us=11814FRAME t us=117103
+FRAME 1 help=0 us=9
+STATE page=1 help=0 rotation=0 brightness=100 slide=0 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192
+STATE page=1 help=0 rotation=0 brightness=100 slide=0 saved=1
+boot measure_us=135820 raster_us=118149 lcd_us=29999 first_frame_ms=1192

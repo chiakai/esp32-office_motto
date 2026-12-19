@@ -1,0 +1,16 @@
+.pio/
+.pio-core/
+.venv/
+.cache/
+__pycache__/
+test/.build/
+*.log
+.vscode/
+artifacts/**/*.bin
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+data/config/a.json
+data/config/b.json

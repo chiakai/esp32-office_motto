@@ -1,0 +1,9 @@
+{
+  "name": "FreeType",
+  "version": "2.13.3",
+  "build": {
+    "includeDir": "include",
+    "flags": ["-DFT2_BUILD_LIBRARY"],
+    "srcFilter": ["-<*>", "+<base/ftbase.c>", "+<base/ftinit.c>", "+<base/ftsystem.c>", "+<base/ftdebug.c>", "+<base/ftbbox.c>", "+<base/ftglyph.c>", "+<base/ftbitmap.c>", "+<base/ftmm.c>", "+<truetype/truetype.c>", "+<sfnt/sfnt.c>", "+<smooth/smooth.c>", "+<psnames/psnames.c>"]
+  }
+}

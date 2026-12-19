@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.ttf binary
+*.png binary
+*.bin binary
+dependencies.lock.json -text
+docs/upstream/** -text
+data/fonts/OFL.txt -text
+lib/FreeType/** -text

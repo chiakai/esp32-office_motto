@@ -1,0 +1,47 @@
+{
+  ".cache/freetype-2.13.3.zip": {
+    "url": "https://codeload.github.com/freetype/freetype/zip/refs/tags/VER-2-13-3",
+    "bytes": 2936937,
+    "sha256": "a7165cb405dfce349ae64d6f59efb2567565ca8edbacbeff2a8d0e4cfa779cf5"
+  },
+  "data/fonts/OFL.txt": {
+    "bytes": 4301,
+    "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/LICENSE"
+  },
+  "docs/upstream/boards/lilygo-t-display-s3.json": {
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/1cc41eb1c76b2f3215130a3dd64e7138ce00b482/boards/lilygo-t-display-s3.json",
+    "bytes": 855,
+    "sha256": "529abb0314591c5f3c31f517f32b9af98b19cb5e240784e22939512e0d65281a"
+  },
+  "docs/upstream/examples/tft/pin_config.h": {
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/1cc41eb1c76b2f3215130a3dd64e7138ce00b482/examples/tft/pin_config.h",
+    "bytes": 905,
+    "sha256": "f368424ec7e9dd6195358faad6aa53d687577c2e7efcd378c21e0fefb8539836"
+  },
+  "docs/upstream/examples/tft/tft.ino": {
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/1cc41eb1c76b2f3215130a3dd64e7138ce00b482/examples/tft/tft.ino",
+    "bytes": 7071,
+    "sha256": "f4fe51bdbfd9989d4c7d194a9eedab2206f53b8b345d2cd039a1cdbcd6215749"
+  },
+  "docs/upstream/lib/TFT_eSPI/User_Setups/Setup206_LilyGo_T_Display_S3.h": {
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/1cc41eb1c76b2f3215130a3dd64e7138ce00b482/lib/TFT_eSPI/User_Setups/Setup206_LilyGo_T_Display_S3.h",
+    "bytes": 906,
+    "sha256": "809949416716286a5b2db0821608251a1d69463ceea5721ccc5598a7fd841a5c"
+  },
+  "docs/upstream/LICENSE": {
+    "url": "https://raw.githubusercontent.com/Xinyuan-LilyGO/T-Display-S3/1cc41eb1c76b2f3215130a3dd64e7138ce00b482/LICENSE",
+    "bytes": 1071,
+    "sha256": "50ccab4158478096cd982dbdf5b117c32f52f755122d6dcb659cf5c713568405"
+  },
+  ".cache/NotoSansCJKtc-VF.ttf": {
+    "bytes": 36143328,
+    "sha256": "6b40dd16cf1b73b5a7a0ed2472d641b60e3e85e87211abd20009f67d841425da",
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/Variable/TTF/NotoSansCJKtc-VF.ttf"
+  },
+  "data/fonts/OfficeMottoCJK-Bold.ttf": {
+    "bytes": 9967772,
+    "sha256": "cc326da9065d64c38a27f3d2250ca1f4457e71a6e1829594a34ef4450f534742",
+    "transform": "fonttools 4.61.1 wght=700; approved ranges in scripts/subset_font.py"
+  }
+}

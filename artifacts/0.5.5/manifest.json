@@ -1,0 +1,76 @@
+{
+  "version": "0.5.5",
+  "hardware_acceptance": "PARTIAL",
+  "git_commit": null,
+  "files": {
+    "firmware.bin": {
+      "bytes": 1047680,
+      "sha256": "ac0a31272652d5f63e1bcf63aa56caac3cb4b0e6635970007bfc2d5fc07eba56"
+    },
+    "bootloader.bin": {
+      "bytes": 15104,
+      "sha256": "1051ac3e564bb9368a635af94a219d01c6263dc7a89a5e132bd01fef925026a2"
+    },
+    "partitions.bin": {
+      "bytes": 3072,
+      "sha256": "2bb9984e1a9bdbddcc7164b75a6922e72e30149aa610f3732eb6a0808463c2d0"
+    },
+    "littlefs.bin": {
+      "bytes": 12582912,
+      "sha256": "be65d63fd813b0501c496338e8ff35ee7bfe3ab11648a2f8f32ecd6fca9648c1"
+    }
+  },
+  "source_sha256": {
+    "src/FontManager.cpp": "9f4bcb08196a97a03fc9bdccf7022eefc72a05d7bb02dbc084f3f392b3d50944",
+    "src/TextLayoutEngine.cpp": "f2eccc5134c2948f6a25b09c3f9869581d82374491026405f908a429f2476e28",
+    "src/DisplayManager.cpp": "3e45b487014d1ff262af16dac056f36173803d66ccbd139c5ae2dcb5fb36dfcd",
+    "src/SystemManager.cpp": "fd545d5dc545b4f5a7aaa6b9dc1b73209f0d6c489246972bb688399cdc72aa99",
+    "src/main.cpp": "49da05a2e5013168048a9a472479a39500b56a11a2533c141a476caa973f2e6c",
+    "src/WiFiManager.cpp": "21d8ac8d590ced9f5f4682f8192e34f0b1a93bf534a0706c83950698d126a92f",
+    "src/WebServerManager.cpp": "ab28b8d77ae25e7de1bb9727479497c15882104c0a1290ebeb463a77709ed33d",
+    "include/HardwareConfig.h": "e82aac76bd22835a680b7ece408b45c95f0ab2271903d5d27b240a1aa7e55396",
+    "include/AppConfig.h": "7d5aa1f0478561622d359590a38568d0137aae87134000fbf1053b74a46b8c9e",
+    "include/Types.h": "547b91bda8c3bfb8380179f02c83550ec846732028ae2ac79aaa453ac31d9159",
+    "include/Version.h": "820a56462c2d18f13c68e22b030e10f37a7b94781f55e15c3b7a2a0091cb0043",
+    "include/FontManager.h": "bdaa1be42cc92518011e8665cb4bada5e29093cdb319eff9a2370d1d3bf01ca8",
+    "include/TextLayoutEngine.h": "a1f3b579739be7838fdf920878515e0aa1fa202b7e0742a02d7ee83dd9cd9bcb",
+    "include/DisplayManager.h": "894e7500757417a865ffaf63debec68f6ab154cad9bea7bcca93859a54d2386a",
+    "include/BacklightManager.h": "ec61c7183f84d3169f633f0deb755f9fbd88bbe5f6c31fd5bd838ca5c94d567e",
+    "include/SystemManager.h": "ff6d26898150a519e2ecf079a72debd0e3c2cf5a606986d11b704ee1e3b049eb",
+    "include/Controls.h": "aa6f09fa33f3b1cf5142052251a56cbe896fa3db3dadc3d7dcfa36f3728f7157",
+    "include/StorageManager.h": "06b1e4dc9e97ef1577ed4b72cedac82894fa0f53fe5253d39846ac8a3bb75d4f",
+    "include/ConfigurationManager.h": "c84ee6cc9ed89a0a0f265820f50740bf976d2d4a105ffdbe7dcf7ba711e55288",
+    "include/DeviceStorage.h": "661db402e056a2340f36cdf058774f96d5c5288664fed0c61ea48a069928787d",
+    "include/NetworkHelp.h": "e225884f21a264ccda85d0be6b8c79f1cbf329462abd92b0b68d002ee50454e0",
+    "include/WiFiManager.h": "6eae1d1777a986c02ea6752c355d20db1f99584b80a8c41e639ec909a5231b38",
+    "include/WebServerManager.h": "ba5994377c8e1775e4d73f353bdc72929e220dfcf5b6f3d8724d1e73a2b72651",
+    "scripts/fetch_dependencies.py": "20a216b0edb50e0fa71c6e4161e150a55feab1afceac8f9537070d59bd32bbd0",
+    "scripts/configure_freetype.py": "240d338a8b0f5dff0ec579bf79598e0b4c501e995c2303773099d7049c69321f",
+    "scripts/test_host.py": "f9ae1684f8e766ee4d734c7cc86012f4cbac7aab9844dd2fe57bf34a61647973",
+    "scripts/test_assets.py": "c18b592f5097bc2816f4cf4dd8d454fec1311f5a9450687dfdfb3a4428db3905",
+    "scripts/subset_font.py": "a32cf3b59bd917851253f254e3c7600b93dda2e0aaa944828e6c7df4edff7d14",
+    "scripts/preview_png.py": "235c25435d47132a717de2635761b0c919af67319af3f4256b94b4733f70bbec",
+    "scripts/package_poc.py": "3a129829adad4bfee5f46baa99068f212197b5759856032f4a5ac143bbce7aad",
+    "scripts/poc_status.py": "fe566319ee53f62e354c3ef7e799fa848f2cfaaaea63f87320acbed45d2dc805",
+    "scripts/write_poc_fs.py": "d1820fcff3bd0152528821034e2f940aaf88a814575cd92a83cd1be2cd873bcd",
+    "scripts/test_render_device.py": "665342ea05ffe24384db0b197f0cd00eed363495f9b81a4b86f3460d54f61b21",
+    "scripts/test_web.cjs": "ad882e82e81a9cd7c9f97af7dfe45f27c9eee79ae82071a345c416e77b20b577",
+    "scripts/sync_defaults.py": "1ce3010d5978b120d9fb4df028029058e3f291010ca00004264aaa553eaf202e",
+    "test/host_tests.cpp": "7e46ea730f50468c2407d977b5d6563e534d0a5644d06a2cb21fdccb35a2f070",
+    "test/control_cases.h": "ca364c9e05dd6e6f137dcb30e24124c94e716be98938478b8cace65133416875",
+    "test/config_cases.h": "c602bfe831d1e760fa25df9e27e981b5314795ebb2a82af144b0296003e74727",
+    "test/web_cases.h": "110a6135776eb91d0fe406fa652093cf67082e8aa670c267ec210747b89a6205",
+    "test/single_page.json": "d5b161053f1c56c8368cf2227c74808db0c8c00a4e09ae6f9c635ac3921286e3",
+    "partitions/partitions.csv": "c867eb4759469205857b59258e5382878fd40714794b192d11b3206166b06182",
+    "boards/lilygo-t-display-s3.json": "529abb0314591c5f3c31f517f32b9af98b19cb5e240784e22939512e0d65281a",
+    "data/web/index.html": "3a610ea0d81109357aa04256d4b569a915e2ab4a6658b6a800b0a760fd154904",
+    "docs/sample.json": "6d4604e0ffdfcdb9db2b8c9af3641568fd1dc550290125fa0cfb999dd59c451e",
+    "data/config/default.json": "6d4604e0ffdfcdb9db2b8c9af3641568fd1dc550290125fa0cfb999dd59c451e",
+    "platformio.ini": "230fa5e2ce82b7b645a78c79f6e1c072b280a2fafe9b595f889596384471e52e",
+    "dependencies.lock.json": "fb54994b9df64c0f7910f71b023b12393ff03ddc76b781b396d622f9f660aff6",
+    "requirements-dev.txt": "54ab8812933a3a3cf8f032eb08494d113f508f45b7e9ed3dccc6fbfebaedad7a",
+    "lib/FreeType/library.json": "3919004322d0c810e1ba7e31bf736f71a0ed65a84254cc4d5c73409151c189e6",
+    "lib/FreeType/include/freetype/config/ftmodule.h": "666eaf9b989a1b8eba3ac5b2da360007bf5e0ff78212dc5a2b02a8101d1a83f9",
+    "lib/FreeType/include/freetype/config/ftoption.h": "47cfd4c064f9b2c7eaa62c89a41828bb4e25c4cf2397f16e5428c428ea716df8"
+  }
+}

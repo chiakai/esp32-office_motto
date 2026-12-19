@@ -1,0 +1,9 @@
+COM5 0.5.0 selected lines (USB ?w then h?)
+STATE page=1 help=0 rotation=0 brightness=30 slide=0 saved=1
+POC 0.5.0 stage=ready flash=16777216 psram_chip=8388608 psram_heap=8385863 GPIO14=1 GPIO0=1 heap=216784 psram_free=7106095
+boot measure_us=86250 raster_us=113049 lcd_us=29914 first_frame_ms=1406
+NET AP 192.168.4.1
+HTTP home 200
+HTTP unauthorized 401
+FRAME 1 help=5 us=100553
+STATE page=1 help=5 rotation=0 brightness=30 slide=0 saved=1

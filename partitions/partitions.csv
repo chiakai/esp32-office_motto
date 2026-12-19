@@ -1,0 +1,6 @@
+# Name, Type, SubType, Offset, Size, Flags
+nvs,data,nvs,0x9000,0x5000,
+# Arduino writes boot_app0.bin at 0xe000..0xffff. PHY data is in firmware.
+factory,app,factory,0x10000,0x300000,
+littlefs,data,spiffs,0x310000,0xc00000,
+# 0xf10000..0xffffff reserved (960 KiB); no OTA

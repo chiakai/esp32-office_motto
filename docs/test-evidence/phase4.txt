@@ -1,0 +1,48 @@
+STATE page=0 help=0 rotation=0 brightness=0 slide=0 saved=0
+POC worker_stack_min_free=30712 reset=0 uptime_ms=148 hits=0 evictions=0
+POC 0.4.0 stage=memory flash=16777216 psram_chip=8388608 psram_heap=8386295 GPIO14=1 GPIO0=1 heap=331088 psram_free=8386295STATE page=1 help=0 rotation=0 brightness=100 slide=0 saved=1
+POC worker_stack_min_free=12884 reset=0 uptime_ms=9331 hits=2 evictions=0
+POC 0.4.0 stage=ready flash=16777216 psram_chip=8388608 psram_heap=8386151 GPIO14=1 GPIO0=1 heap=308932 psram_free=7357503
+boot measure_us=64160 raster_us=112769 lcd_us=29707 first_frame_ms=1439
+STATE page=1 help=0 rotation=0 brightness=100 slide=0 saved=1
+POC worker_stack_min_free=12884 reset=0 uptime_ms=10000 hits=2 evictions=0
+POC 0.4.0 stage=ready flash=16777216 psram_chip=8388608 psram_heap=8386151 GPIO14=1 GPIO0=1 heap=308932 psram_free=7357503
+boot measure_us=64160 raster_us=112769 lcd_us=29707 first_frame_ms=1439
+STATE page=0 help=0 rotation=0 brightness=0 slide=0 saved=0
+POC worker_stack_min_free=30712 reset=0 uptime_ms=149 hits=0 evictions=0
+POC 0.4.0 stage=memory flash=16777216 psram_chip=8388608 psram_heap=8386295 GPIO14=1 GPIO0=1 heap=326060 psram_free=8386295STATE page=1 help=0 rotation=0 brightness=100 slide=0 saved=1
+POC worker_stack_min_free=12884 reset=0 uptime_ms=10000 hits=2 evictions=0
+POC 0.4.0 stage=ready flash=16777216 psram_chip=8388608 psram_heap=8386151 GPIO14=1 GPIO0=1 heap=309128 psram_free=7357503
+boot measure_us=64116 raster_us=112678 lcd_us=29710 first_frame_ms=1273
+STATE page=1 help=0 rotation=0 brightness=100 slide=0 saved=1
+POC worker_stack_min_free=12884 reset=0 uptime_ms=10613 hits=2 evictions=0
+POC 0.4.0 stage=ready flash=16777216 psram_chip=8388608 psram_heap=8386151 GPIO14=1 GPIO0=1 heap=309128 psram_free=7357503
+boot measure_us=64116 raster_us=112678 lcd_us=29710 first_frame_ms=1273
+STATE page=1 help=0 rotation=180 brightness=30 slide=0 saved=1
+POC worker_stack_min_free=12884 reset=0 uptime_ms=10676 hits=2 evictions=0
+POC 0.4.0 stage=ready flash=16777216 psram_chip=8388608 psram_heap=8386151 GPIO14=1 GPIO0=1 heap=308920 psram_free=7357503
+boot measure_us=64116 raster_us=112678 lcd_us=29710 first_frame_ms=1273
+STATE page=0 help=0 rotation=0 brightness=0 slide=0 saved=0
+POC worker_stack_min_free=30712 reset=0 uptime_ms=152 hits=0 evictions=0
+POC 0.4.0 stage=memory flash=16777216 psram_chip=8388608 psram_heap=8386295 GPIO14=1 GPIO0=1 heap=331044 psram_free=8386295POC size=70 measure_us=64289 raster_us=112686 lcd_us=29717 first_frame_ms=1281 FS=10027008/12582912 heap=309128 psram_free=7357503
+STATE page=1 help=0 rotation=180 brightness=30 slide=0 saved=1
+POC worker_stack_min_free=12884 reset=0 uptime_ms=3466 hits=2 evictions=0
+POC 0.4.0 stage=ready flash=16777216 psram_chip=8388608 psram_heap=8386151 GPIO14=1 GPIO0=1 heap=309128 psram_free=7357503
+boot measure_us=64289 raster_us=112686 lcd_us=29717 first_frame_ms=1281
+STATE page=0 help=0 rotation=0 brightness=0 slide=0 saved=0
+POC worker_stack_min_free=30712 reset=0 uptime_ms=150 hits=0 evictions=0
+POC 0.4.0 stage=memory flash=16777216 psram_chip=8388608 psram_heap=8386295 GPIO14=1 GPIO0=1 heap=331044 psram_free=8386295STATE page=1 help=0 rotation=180 brightness=30 slide=0 saved=1
+POC worker_stack_min_free=12884 reset=0 uptime_ms=6837 hits=2 evictions=0
+POC 0.4.0 stage=ready flash=16777216 psram_chip=8388608 psram_heap=8386151 GPIO14=1 GPIO0=1 heap=309128 psram_free=7357503
+boot measure_us=64532 raster_us=112695 lcd_us=29703 first_frame_ms=1280
+STATE page=1 help=0 rotation=0 brightness=100 slide=0 saved=1
+POC worker_stack_min_free=12884 reset=0 uptime_ms=6980 hits=2 evictions=0
+POC 0.4.0 stage=ready flash=16777216 psram_chip=8388608 psram_heap=8386151 GPIO14=1 GPIO0=1 heap=308912 psram_free=7357503
+boot measure_us=64532 raster_us=112695 lcd_us=29703 first_frame_ms=1280
+STATE page=0 help=0 rotation=0 brightness=0 slide=0 saved=0
+POC worker_stack_min_free=30712 reset=0 uptime_ms=152 hits=0 evictions=0
+POC 0.4.0 stage=memory flash=16777216 psram_chip=8388608 psram_heap=8386295 GPIO14=1 GPIO0=1 heap=326060 psram_free=8386295POC size=70 measure_us=64545 raster_us=112686 lcd_us=29668 first_frame_ms=1287 FS=10027008/12582912 heap=309128 psram_free=7357503
+STATE page=1 help=0 rotation=0 brightness=100 slide=0 saved=1
+POC worker_stack_min_free=12884 reset=0 uptime_ms=3351 hits=2 evictions=0
+POC 0.4.0 stage=ready flash=16777216 psram_chip=8388608 psram_heap=8386151 GPIO14=1 GPIO0=1 heap=309128 psram_free=7357503
+boot measure_us=64545 raster_us=112686 lcd_us=29668 first_frame_ms=1287
