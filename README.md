@@ -24,6 +24,15 @@
 
 按鍵在右側時，B1 為 GPIO14，B2 為 GPIO0（BOOT）。旋轉 180° 後兩鍵功能互換。雙擊判斷時間為 500 ms。標語可循環切換，會跳過停用組。Help 在首尾停止，閱讀期間暫停輪播。
 
+## 取得原始碼
+
+在 Windows PowerShell 下載專案。若已在現有工作目錄中，直接從建置步驟開始。
+
+```powershell
+git clone https://github.com/chiakai/esp32-office_motto.git
+Set-Location esp32-office_motto
+```
+
 ## 建置與燒錄
 
 硬體為 ESP32-S3、16 MiB Flash、8 MiB PSRAM、320×170 ST7789。使用 PlatformIO、Arduino Framework、C++17 及 TTF + FreeType。儲存庫已包含 FreeType 原始碼及字型子集。第一次建置需連網下載 PlatformIO 平台及函式庫。
@@ -59,15 +68,30 @@ $port = "COM5"
 
 ## 測試
 
-建置後執行下列命令。主機測試使用 Zig 編譯正式 C++ 排版與設定程式碼。Web 測試另需 Node.js、Playwright 與 Chrome。
+建置後執行下列命令。主機測試使用 Zig 編譯正式 C++ 排版與設定程式碼。Web 測試使用模擬 API，需要 Node.js、Playwright 與已安裝的 Chrome。兩者都不需要接上開發板。
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/test_assets.py
 .\.venv\Scripts\python.exe scripts/test_host.py
+npm install --no-save --package-lock=false playwright
 node scripts/test_web.cjs
 ```
 
 [測試計畫](docs/TEST.md)及[實測紀錄](docs/TEST_REPORT.md)區分主機、瀏覽器模擬與實機結果。產物可用 `python scripts/package_poc.py` 封裝至 `artifacts/版本號/`。Git 僅追蹤產物清單與雜湊。
+
+## 專案目錄與清理
+
+| 路徑 | 內容 |
+|---|---|
+| `src/`、`include/` | 韌體、硬體腳位與按鍵邏輯 |
+| `data/` | LittleFS 的字型、離線網頁與出廠設定 |
+| `lib/FreeType/`、`partitions/` | FreeType 原始碼與 Flash 分割表 |
+| `test/`、`scripts/` | 測試程式、測試資料與建置工具 |
+| `docs/test-evidence/` | 歷次測試報告引用的紀錄 |
+
+韌體建置中間檔可用 `.\.venv\Scripts\pio.exe run -t clean` 清理。主機測試結束後可移除 `test/.build/`，下次執行時會重建。保留 `test/single_page.json`，設定匯入與 Web 測試會讀取這份單頁樣本。
+
+提交前用 `git status --short` 和 `git diff --cached` 確認變更。請勿提交裝置匯出的私人設定、密碼或本機認證檔。
 
 ## 文件與授權
 
