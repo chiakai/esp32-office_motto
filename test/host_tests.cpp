@@ -44,6 +44,17 @@ static void check(Page page, TextLayoutEngine& engine, FontManager& font) {
 #include "control_cases.h"
 #include "config_cases.h"
 #include "web_cases.h"
+static void savePreview(const std::string& name,const std::vector<uint16_t>& frame) {
+    std::ofstream ppm("test/.build/"+name+".ppm",std::ios::binary);
+    ppm<<"P6\n320 170\n255\n";
+    for(auto c:frame) {
+        const char rgb[]={char(((c>>11)&31)*255/31),char(((c>>5)&63)*255/63),char((c&31)*255/31)};
+        ppm.write(rgb,3);
+    }
+    ppm.close();
+    assert(ppm);
+}
+
 int main() {
     testControls();
     static_assert(app::rgb565(app::blue)==0x01f3,"blue");
@@ -73,8 +84,7 @@ int main() {
     p.count=3; p.smallFirstLine=true; p.lines={Line{"DON'T ADVISE ME",app::blue},Line{"意見接受",app::blue},Line{"態度照舊",app::red}};
     assert(engine.layout(p,l)==Error::Ok);
     std::vector<uint16_t> frame(app::framePixels); assert(engine.render(p,l,frame.data(),frame.size())==Error::Ok);
-    std::ofstream ppm("test/.build/preview.ppm",std::ios::binary); ppm<<"P6\n320 170\n255\n";
-    for(auto c:frame) { char rgb[]={char(((c>>11)&31)*255/31),char(((c>>5)&63)*255/63),char((c&31)*255/31)}; ppm.write(rgb,3); }
+    savePreview("preview",frame);
     const auto reference=frame;
     auto hits=font.hits();
     assert(engine.render(p,l,frame.data(),frame.size())==Error::Ok && frame==reference);
@@ -113,9 +123,7 @@ int main() {
     Layout logo;
     assert(engine.startupLayout(logo)==Error::Ok);
     assert(engine.render(splash,logo,frame.data(),frame.size())==Error::Ok);
-    std::ofstream startup("test/.build/startup.ppm",std::ios::binary);
-    startup<<"P6\n320 170\n255\n";
-    for(auto c:frame) { char rgb[]={char(((c>>11)&31)*255/31),char(((c>>5)&63)*255/63),char((c&31)*255/31)}; startup.write(rgb,3); }
+    savePreview("startup",frame);
     printf("title %dx%d em=%u small=%u\n",logo.lines[0].bounds.width(),logo.lines[0].bounds.height(),logo.baseSize,logo.lines[1].size);
     assert(logo.lines[0].bounds.height()==57 && logo.lines[1].size==(logo.baseSize*4+5)/10);
     for(int i=0;i<2;++i) {
@@ -147,6 +155,7 @@ int main() {
         Layout layout;
         assert(engine.layout(motto,layout)==Error::Ok);
         assert(engine.render(motto,layout,frame.data(),frame.size())==Error::Ok);
+        savePreview("motto-"+std::to_string(id),frame);
     }
     puts("TC-P58 factory and render 25 pages PASS");
     testConfig(engine);

@@ -4,6 +4,16 @@
 
 ![Office Motto 工作真言開機畫面](docs/startup.png)
 
+## 標語預覽
+
+以下八組取自 [docs/sample.json](docs/sample.json)，由裝置使用的 FreeType 排版與渲染程式在電腦上輸出。每張圖都是 320 × 170 像素，點選圖片可查看原圖。
+
+| ![25 · Keep Your Temper in Check — 君子報仇三年不晚，貓咪報仇從早到晚](docs/previews/motto-25.png) | ![24 · Don't Give Up — 天下無難事，只要肯放棄](docs/previews/motto-24.png) |
+|:---:|:---:|
+| ![20 · Fat Cat — 十隻橘貓九隻胖，另一隻特別胖](docs/previews/motto-20.png) | ![17 · Go Crazy — 忍一時風平浪靜，退一步越想越氣](docs/previews/motto-17.png) |
+| ![13 · No Abusing and Fighting — 禁止打罵，長得好看也不行](docs/previews/motto-13.png) | ![10 · You can you up — 再催，你自己做](docs/previews/motto-10.png) |
+| ![8 · Awesome! I Love My Job. — 我以為是來上班，沒想到是來通靈](docs/previews/motto-8.png) | ![1 · Don't Advise Me — 意見接受，態度照舊](docs/previews/motto-1.png) |
+
 ## 第一次使用
 
 1. 上電後會顯示「Office Motto／工作真言」三秒，全白一秒後播放標語。0.5.5 內建 [25 組標語](docs/sample.json)，預設亮度 90%、方向 0°，每五秒換一組。
@@ -77,6 +87,8 @@ npm install --no-save --package-lock=false playwright
 node scripts/test_web.cjs
 ```
 
+修改標語後，先重新執行主機測試，再用 `.\.venv\Scripts\python.exe scripts/preview_png.py --samples` 更新上方八張預覽圖。
+
 [測試計畫](docs/TEST.md)及[實測紀錄](docs/TEST_REPORT.md)區分主機、瀏覽器模擬與實機結果。產物可用 `python scripts/package_poc.py` 封裝至 `artifacts/版本號/`。Git 僅追蹤產物清單與雜湊。
 
 ## 專案目錄與清理
@@ -97,4 +109,8 @@ node scripts/test_web.cjs
 
 [操作指南](docs/USER_GUIDE.md) · [API](docs/API.md) · [需求規格](docs/SRS.md) · [設計規格](docs/SDD.md) · [硬體](docs/HARDWARE.md) · [字型範圍](docs/FONT.md)
 
-專案自有程式碼尚未指定散布授權。FreeType、Noto 衍生字型及 LILYGO 參考資料各依原授權使用，詳見 [LICENSE](LICENSE) 與 [字型授權](data/fonts/OFL.txt)。
+本專案自有程式碼採用 [GNU General Public License 第 3 版](LICENSE)（`GPL-3.0-only`）。FreeType、Noto 衍生字型與 LILYGO 參考資料等第三方素材各依原授權使用，詳見[第三方授權與致謝](THIRD_PARTY_NOTICES.md)。
+
+## 開發協作聲明
+
+本專案由作者規劃，並在 OpenAI Codex 的協助下完成。作者決定硬體、操作方式與標語內容，並透過實機試用回報螢幕方向、配色及按鍵操作等問題。Codex 協助撰寫韌體與 Web 管理介面、建立自動化測試、分析裝置紀錄及整理文件。各項功能的驗證範圍與尚待實測的項目列於[測試報告](docs/TEST_REPORT.md)。
