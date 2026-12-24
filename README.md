@@ -4,6 +4,12 @@
 
 ![Office Motto 工作真言開機畫面](docs/startup.png)
 
+## 實機照片
+
+| 開機畫面 | 第一組標語 |
+|:---:|:---:|
+| ![T-Display-S3 顯示 Office Motto 與工作真言](docs/previews/Photo1.jpg) | ![T-Display-S3 顯示 Don't Advise Me、意見接受、態度照舊](docs/previews/Photo2.jpg) |
+
 ## 標語預覽
 
 以下八組取自 [docs/sample.json](docs/sample.json)，由裝置使用的 FreeType 排版與渲染程式在電腦上輸出。每張圖都是 320 × 170 像素，點選圖片可查看原圖。
